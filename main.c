@@ -1,4 +1,5 @@
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_events.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_video.h>
 #include <stdio.h>
@@ -93,7 +94,6 @@ static float safeRadius;
 static int width;
 static int height;
 static SDL_Window* window;
-static SDL_Renderer* renderer;
 
 void rightclick(int i, int j);
 void leftclick(int i, int j);
@@ -436,8 +436,7 @@ int main(int argc, char** argv)
     height = fieldHeight * SIZE;
 
     SDL_Init(SDL_INIT_VIDEO);
-    SDL_CreateWindowAndRenderer(width, height, 0, &window, &renderer);
-    SDL_SetWindowTitle(window, "SPer");
+    window = SDL_CreateWindow("SPer", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, width, height, 0);
 
     SDL_Surface* sprites = IMG_Load("sprites.png");
     SDL_Rect spriteRects[] = {
@@ -546,7 +545,6 @@ int main(int argc, char** argv)
         if (running) SDL_WaitEvent(NULL);
     }
 
-    SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
 
